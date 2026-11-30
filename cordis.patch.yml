@@ -1,0 +1,5 @@
+# Bundle patch for dsh-plugin-session-tint.
+# The Host half has nothing to do; the Client module owns the sidebar styling.
+- insert:
+    - id: dsh-plugin-session-tint
+      name: dsh-plugin-session-tint

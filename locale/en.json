@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sidebar session tint",
+    "description": "Gives every session row in the left sidebar a color wash. By default the hue comes from a stable hash of the session id, so a conversation keeps its color across reloads, reordering, and new workspaces. Right-click a session (or open its \"...\" menu) and use \"Session color\": pick one of the five fixed palette colors, reuse the color you last chose in the picker (it takes the sixth slot), open the picker for any color, or choose \"Automatic color\" to clear the pick. Each swatch shows the exact composite that will land on the row. The same row has a strength switch (soft, medium, strong) that sets how strong every wash is. Picks and strength are saved in this browser only, so another device, browser, or web address starts from the defaults. Hover, an open menu, the current session, and drag hints keep the shipped gray highlight. Turn the bundle off in Plugins to restore the stock sidebar.",
+    "detail": "docs/DETAIL.md"
+  }
+}

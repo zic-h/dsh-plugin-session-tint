@@ -1,0 +1,1 @@
+![Session rows in the left sidebar tinted at the chosen strength, beside the session menu's color row: five fixed palette chips, the recently picked color, a rainbow custom-color chip, an automatic chip and a soft/medium/strong switch](preview.svg)

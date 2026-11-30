@@ -1,0 +1,56 @@
+{
+  "name": "dsh-plugin-session-tint",
+  "version": "0.1.0",
+  "description": "Colors each left-sidebar session row with a stable per-session tint and adds a right-click color picker (presets, any color, automatic) with a soft/medium/strong strength switch.",
+  "type": "module",
+  "license": "MIT",
+  "author": "zic-h",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zic-h/dsh-plugin-session-tint.git"
+  },
+  "homepage": "https://github.com/zic-h/dsh-plugin-session-tint#readme",
+  "bugs": {
+    "url": "https://github.com/zic-h/dsh-plugin-session-tint/issues"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "theme"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

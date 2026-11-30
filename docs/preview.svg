@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" rx="20" fill="#f2f3f7"/>
+
+  <!-- Left: sidebar rows, one hue per session, all at the chosen strength. -->
+  <rect x="48" y="30" width="248" height="244" rx="16" fill="#ffffff" stroke="#e2e5ec" stroke-width="1"/>
+
+  <rect x="64" y="48" width="14" height="10" rx="2" fill="#e8b04b"/>
+  <rect x="86" y="48" width="86" height="10" rx="5" fill="#c8cfda"/>
+
+  <rect x="58" y="68" width="228" height="30" rx="8" fill="#6366f1" fill-opacity="0.26"/>
+  <circle cx="72" cy="83" r="3.5" fill="#b9c0cc"/>
+  <rect x="84" y="78" width="96" height="10" rx="5" fill="#9aa1ad"/>
+  <rect x="248" y="79" width="26" height="8" rx="4" fill="#cbd1da"/>
+
+  <rect x="58" y="104" width="228" height="30" rx="8" fill="#c2410c" fill-opacity="0.26"/>
+  <circle cx="72" cy="119" r="3.5" fill="#b9c0cc"/>
+  <rect x="84" y="114" width="78" height="10" rx="5" fill="#9aa1ad"/>
+  <rect x="252" y="115" width="22" height="8" rx="4" fill="#cbd1da"/>
+
+  <rect x="58" y="140" width="228" height="30" rx="8" fill="#0ea5e9" fill-opacity="0.26"/>
+  <circle cx="72" cy="155" r="3.5" fill="#b9c0cc"/>
+  <rect x="84" y="150" width="104" height="10" rx="5" fill="#9aa1ad"/>
+  <rect x="250" y="151" width="24" height="8" rx="4" fill="#cbd1da"/>
+
+  <rect x="64" y="182" width="14" height="10" rx="2" fill="#a9b3c2"/>
+  <rect x="86" y="182" width="104" height="10" rx="5" fill="#c8cfda"/>
+
+  <rect x="58" y="202" width="228" height="30" rx="8" fill="#d86e8c" fill-opacity="0.26"/>
+  <circle cx="72" cy="217" r="3.5" fill="#b9c0cc"/>
+  <rect x="84" y="212" width="88" height="10" rx="5" fill="#9aa1ad"/>
+  <rect x="254" y="213" width="20" height="8" rx="4" fill="#cbd1da"/>
+
+  <rect x="58" y="238" width="228" height="30" rx="8" fill="#8b5cf6" fill-opacity="0.26"/>
+  <circle cx="72" cy="253" r="3.5" fill="#b9c0cc"/>
+  <rect x="84" y="248" width="112" height="10" rx="5" fill="#9aa1ad"/>
+  <rect x="248" y="249" width="26" height="8" rx="4" fill="#cbd1da"/>
+
+  <!-- Right: the session context menu's color row: strength switch, then chips. -->
+  <rect x="330" y="52" width="248" height="156" rx="12" fill="#ffffff" stroke="#e2e5ec" stroke-width="1"/>
+
+  <rect x="340" y="62" width="228" height="30" rx="6" fill="#f1f2f5"/>
+  <rect x="352" y="72" width="76" height="10" rx="5" fill="#b7bdc8"/>
+
+  <rect x="352" y="104" width="58" height="10" rx="5" fill="#b7bdc8"/>
+
+  <rect x="340" y="126" width="228" height="1" fill="#e6e8ee"/>
+
+  <rect x="348" y="136" width="52" height="9" rx="4" fill="#c8cfda"/>
+
+  <!-- Soft / medium / strong, the middle one selected. -->
+  <rect x="470" y="131" width="98" height="20" rx="6" fill="#f1f2f5"/>
+  <rect x="473" y="133" width="30" height="16" rx="4"/>
+  <rect x="481" y="139" width="14" height="4" rx="2" fill="#b7bdc8"/>
+  <rect x="505" y="133" width="30" height="16" rx="4" fill="#ffffff" stroke="#d8dde6" stroke-width="0.8"/>
+  <rect x="513" y="139" width="14" height="4" rx="2" fill="#8f96a5"/>
+  <rect x="537" y="133" width="30" height="16" rx="4"/>
+  <rect x="545" y="139" width="14" height="4" rx="2" fill="#b7bdc8"/>
+
+  <!-- Chips: each carries a dot of the composite that lands on the row. -->
+  <circle cx="349" cy="178" r="9" fill="#6366f1"/>
+  <circle cx="349" cy="178" r="2.6" fill="#d0d1f3"/>
+  <circle cx="377" cy="178" r="9" fill="#0d9488"/>
+  <circle cx="377" cy="178" r="2.6" fill="#b8d0cc"/>
+  <circle cx="405" cy="178" r="9" fill="#0ea5e9"/>
+  <circle cx="405" cy="178" r="2.6" fill="#b6e0f1"/>
+  <circle cx="433" cy="178" r="9" fill="#8b5cf6"/>
+  <circle cx="433" cy="178" r="2.6" fill="#d8cef6"/>
+  <circle cx="461" cy="178" r="9" fill="#c49638"/>
+  <circle cx="461" cy="178" r="2.6" fill="#e6dcc3"/>
+  <circle cx="489" cy="178" r="9" fill="#c2410c"/>
+  <circle cx="489" cy="178" r="2.6" fill="#e6c5b8"/>
+  <circle cx="489" cy="178" r="12" fill="none" stroke="#4f6bed" stroke-width="2"/>
+
+  <!-- Custom: a rainbow disc that opens the picker, showing the picked color. -->
+  <path d="M517 178 L517 169 A9 9 0 0 1 524.79 173.5 Z" fill="#ef5350"/>
+  <path d="M517 178 L524.79 173.5 A9 9 0 0 1 524.79 182.5 Z" fill="#f5b301"/>
+  <path d="M517 178 L524.79 182.5 A9 9 0 0 1 517 187 Z" fill="#66bb6a"/>
+  <path d="M517 178 L517 187 A9 9 0 0 1 509.21 182.5 Z" fill="#29b6f6"/>
+  <path d="M517 178 L509.21 182.5 A9 9 0 0 1 509.21 173.5 Z" fill="#7e57c2"/>
+  <path d="M517 178 L509.21 173.5 A9 9 0 0 1 517 169 Z" fill="#ec407a"/>
+  <circle cx="517" cy="178" r="2.6" fill="#e9cbbf"/>
+
+  <!-- Automatic: the hashed color at the current strength, plus a reset glyph. -->
+  <circle cx="545" cy="178" r="9" fill="#d9cff5" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M548.5 178a3.5 3.5 0 1 1-1.05-2.5" fill="none" stroke="#5c6472" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M548.7 174v2.3h-2.3" fill="none" stroke="#5c6472" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
