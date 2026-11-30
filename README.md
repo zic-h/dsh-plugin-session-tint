@@ -1,78 +1,45 @@
-# Sidebar session tint
+# 侧边栏会话底色
 
-Colors the session rows in the left sidebar, lets you pick a color per session
-from the session's context menu, and controls how strong the wash is.
+为左侧栏的会话行添加底色，支持在会话右键菜单中单独选择颜色，并调整底色深浅。
 
-- **Default color:** a stable hash of the session id, so a conversation keeps its
-  color across reloads, reordering, and new workspaces.
-- **Manual color:** right-click a session (or open its **...** menu) and use
-  **Session color** — five fixed palette colors, a **recent** chip that holds the
-  color you last took from the picker (it takes the sixth slot), a rainbow chip
-  that opens the native color picker for any color, and **Automatic color**,
-  which clears the pick. Each chip shows a composite dot of the exact result at
-  the current strength. A picker color equal to one of the five fixed presets
-  keeps the sixth slot on its default, so no chip is duplicated.
-  Preset and automatic picks close the menu so the new wash is visible; a custom
-  pick keeps the menu open (unmounting the input mid-drag would discard the
-  choice), so press Escape or click elsewhere to dismiss it.
-- **Strength:** the **soft / medium / strong** switch on the right of the color
-  row sets the alpha of every wash: 14 % / 26 % / 46 % on the light sidebar,
-  22 % / 36 % / 56 % on the dark one. A picked color can therefore be tuned from
-  a hint to nearly the saturated swatch, and the preview dots follow the setting.
-- Picks, the recent color, and strength are stored in this browser's
-  `localStorage` (per session id, as `#rrggbb`) and merged with other tabs
-  through the `storage` event. They
-  never leave the machine: another device, browser, or `dsh web` address starts
-  from the defaults.
-- The wash is painted with `background-image`, so the row's own hover, open menu,
-  current-session, and drag-hint grays still show, with the tint composited over
-  them.
-- Menu text follows the active locale (English and Chinese are translated;
-  other locales fall back to English).
-- Disabling the bundle in **Plugins** removes both the wash and the menu row.
+-  **默认颜色：**  根据会话 ID 的稳定哈希生成。同一会话在刷新、重新排序及切换到新工作区后仍保持相同颜色。
+-  **手动选色：**  右键点击会话，或打开其  **...**  菜单，使用 **会话颜色（Session color）** 一栏。前五个色块为固定预设，第六个 **最近使用** 色块保存上次通过取色器选择的颜色；彩虹色块可打开系统原生取色器，自由选择任意颜色； **自动颜色（Automatic color）** 可清除自定义颜色。每个色块中的圆点都会预览当前强度下的实际混合效果。如果取色器选中的颜色与前五个预设之一相同，第六个色块会保留默认颜色，避免重复。选择预设或自动颜色后，菜单会关闭，以便查看新的底色；自定义取色时菜单会保持打开，避免拖动过程中输入组件卸载导致选择丢失。完成后可按 Escape 或点击其他位置关闭菜单。
+-  **底色强度：**  颜色栏右侧的 **淡／中／浓（soft / medium / strong）** 切换控制所有会话行底色的透明度。浅色侧边栏对应 14%／26%／46%，深色侧边栏对应 22%／36%／56%。选中的颜色可从淡淡的底色调整到接近饱和色块的效果，预览圆点也会同步更新。
+- 自定义颜色、最近使用的颜色及强度保存在当前浏览器的 `localStorage` 中。会话颜色按会话 ID 保存，格式为 `#rrggbb`，并通过 `storage` 事件与其他标签页合并同步。这些设置不会离开本机；在其他设备、浏览器或不同的 `dsh web` 地址中使用时，会从默认设置开始。
+- 底色通过 `background-image` 绘制，叠加在会话行原有背景之上，因此悬停、菜单打开、当前会话和拖拽提示等状态的灰色背景仍然可见。
+- 菜单文字跟随当前界面语言，已提供中文和英文翻译；其他语言回退为英文。
+- 在 **插件（Plugins）** 中停用该插件包后，底色和菜单中的颜色栏都会移除。
 
-## Install
+## 安装
 
-- **Market:** once listed, install it from the Plugins page's Discover tab.
-- **From this checkout:** `dsh plugin --profile <name> add /path/to/dsh-plugin-session-tint`,
-  or add the directory from **Plugins → Add plugin** in the desktop app.
-- **From npm** (after publishing): `dsh plugin --profile <name> add dsh-plugin-session-tint`.
+-  **插件市场：**  上架后，可在插件页面的“发现”（Discover）标签页中安装。
+-  **从本地仓库安装：**  执行 `dsh plugin --profile <name> add /path/to/dsh-plugin-session-tint`，或在桌面端通过 **插件 → 添加插件（Plugins → Add plugin）** 选择该目录。
+-  **从 npm 安装（发布后）：**  执行 `dsh plugin --profile <name> add dsh-plugin-session-tint`。
 
-Requirements: a DSH build that ships `sidebar.footer.action`,
-`sidebar.workspaces.session.menu.item`, and the session row's `data-row-key`
-attribute (0.2.x). No configuration, no build step, no dependencies.
+环境要求：使用提供 `sidebar.footer.action`、`sidebar.workspaces.session.menu.item` 插槽及会话行 `data-row-key` 属性的 DSH 版本（0.2.x）。无需配置、无需构建、无依赖。
 
-## How it works
+## 实现原理
 
-Two slot occupants, both Client-only:
+插件使用两个仅在客户端运行的插槽组件：
 
-| Slot | Occupant | Role |
+| 插槽 | 组件 | 作用 |
 | --- | --- | --- |
-| `sidebar.footer.action` | a `<style>` element | Publishes the row paint rule and one tint rule per Session, from the workspace snapshot, the picks, and the scheme + strength. |
-| `sidebar.workspaces.session.menu.item` | the `Session color` row | Renders the swatches in the shared session context menu, writes the pick, and carries its own stylesheet. |
+| `sidebar.footer.action` | 一个 `<style>` 元素 | 根据工作区快照、自定义颜色、配色方案和强度，生成会话行绘制规则及每个会话的底色规则。 |
+| `sidebar.workspaces.session.menu.item` | 会话颜色（`Session color`）栏 | 在共享的会话右键菜单中渲染色块、保存所选颜色，并提供自身的样式表。 |
 
-Each surface carries its own stylesheet, so the menu row never depends on the
-sidebar footer being mounted.
+两个组件分别携带自己的样式表，因此菜单颜色栏不依赖侧边栏底部组件是否挂载。
 
-Rows are addressed by `[role="treeitem"][data-row-key^="session:"]`, which the
-sidebar's session list already sets, so the tint survives theme switches and
-row re-renders. Composite previews use `color-mix()` against
-`--dsw-specific-sidebar-fill`, so the dot matches what the row paints. The menu
-row dismisses through the owner's `useMenuOpenState` hook. Every theme token
-reference carries a literal fallback, because an unresolved `var()` drops the
-whole declaration that uses it.
+通过侧边栏会话列表已有的 `[role="treeitem"][data-row-key^="session:"]` 选择器定位会话行，因此主题切换及会话行重新渲染后，底色仍能保持。混合预览使用 `color-mix()` 与 `--dsw-specific-sidebar-fill` 计算颜色，使预览圆点与会话行的实际效果一致。菜单颜色栏通过所属菜单的 `useMenuOpenState` hook 关闭菜单。每个主题变量引用都带有明确的回退值，因为无法解析的 `var()` 会导致整条 CSS 声明失效。
 
-Neither occupant writes DOM outside its component, scans the DOM, or imports a
-Harness Client package. A missing service or blocked `localStorage` degrades to
-default colors and strength instead of breaking the UI.
+两个组件都不会修改自身组件之外的 DOM、扫描 DOM 或导入 Harness Client 包。服务缺失或 `localStorage` 被禁用时，会回退到默认颜色和强度，避免破坏界面。
 
-## Files
+## 文件说明
 
-| File | Role |
+| 文件 | 作用 |
 | --- | --- |
-| `index.js` | Host half: no-op row payload. |
-| `client.js` | Web half: row stylesheet and the context-menu color row. |
-| `cordis.patch.yml` | Bundle patch inserting the plugin row. |
-| `locale/` | Plugin Manager title, description, detail document. |
-| `docs/` | Detail page image. |
-| `icon.svg` | Plugin Manager icon. |
+| `index.js` | Host 端：提供不执行额外操作的插件行载荷。 |
+| `client.js` | Web 端：会话行样式表和右键菜单颜色栏。 |
+| `cordis.patch.yml` | 插入插件行的插件包补丁。 |
+| `locale/` | 插件管理器中的标题、描述和详情文档。 |
+| `docs/` | 详情页图片。 |
+| `icon.svg` | 插件管理器图标。 |
